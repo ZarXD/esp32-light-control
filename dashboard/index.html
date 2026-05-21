@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Izaa Labs | Smart Home</title>
+    <!-- Google Fonts for Android 16 typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Floating Action Button -->
+        <button class="fab m3-ripple" id="fabAction">
+            <span class="material-symbols-rounded">offline_bolt</span>
+        </button>
+
+        <main class="content-area">
+            
+            <!-- HOME VIEW -->
+            <div id="view-home" class="view active">
+                
+                <header class="hero-header">
+                    <div class="hero-title-group">
+                        <h1 class="hero-title">Izaa Labs</h1>
+                        <p class="hero-subtitle">Good evening, Izaa.</p>
+                    </div>
+                    <div class="hero-status offline" id="connectionStatus">
+                        <span class="material-symbols-rounded status-icon">wifi_off</span>
+                        <span class="status-text">Disconnected</span>
+                    </div>
+                </header>
+
+                <!-- Energy Summary Widget (Mock) -->
+                <section class="energy-widget m3-surface">
+                    <div class="energy-info">
+                        <h2 class="energy-value">1.2 <span class="unit">kWh</span></h2>
+                        <p class="energy-label">Today's Usage</p>
+                    </div>
+                    <div class="energy-icon-container">
+                        <span class="material-symbols-rounded energy-icon">eco</span>
+                    </div>
+                </section>
+
+                <div class="section-title-bar">
+                    <h2 class="section-title">Smart Lights</h2>
+                    <div class="quick-actions">
+                        <button class="m3-chip m3-ripple" id="btnAllOn">All On</button>
+                        <button class="m3-chip m3-ripple" id="btnAllOff">All Off</button>
+                    </div>
+                </div>
+
+                <div class="device-grid">
+                    
+                    <!-- Kamar Card -->
+                    <div class="device-card m3-surface off" id="cardKamar">
+                        <div class="card-header">
+                            <div class="device-icon-box">
+                                <span class="material-symbols-rounded device-icon">lightbulb</span>
+                            </div>
+                            <div class="device-toggle-wrapper" id="btnKamar">
+                                <div class="m3-switch"><div class="m3-switch-thumb"></div></div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="device-name">Kamar</h3>
+                            <p class="device-state" id="stateKamar">Off</p>
+                        </div>
+                    </div>
+
+                    <!-- Tamu Card -->
+                    <div class="device-card m3-surface off" id="cardTamu">
+                        <div class="card-header">
+                            <div class="device-icon-box">
+                                <span class="material-symbols-rounded device-icon">living</span>
+                            </div>
+                            <div class="device-toggle-wrapper" id="btnTamu">
+                                <div class="m3-switch"><div class="m3-switch-thumb"></div></div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="device-name">Ruang Tamu</h3>
+                            <p class="device-state" id="stateTamu">Off</p>
+                        </div>
+                    </div>
+
+                    <!-- Makan Card -->
+                    <div class="device-card m3-surface off" id="cardMakan">
+                        <div class="card-header">
+                            <div class="device-icon-box">
+                                <span class="material-symbols-rounded device-icon">dining</span>
+                            </div>
+                            <div class="device-toggle-wrapper" id="btnMakan">
+                                <div class="m3-switch"><div class="m3-switch-thumb"></div></div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="device-name">Ruang Makan</h3>
+                            <p class="device-state" id="stateMakan">Off</p>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <!-- Spacer for Bottom Nav -->
+                <div style="height: 100px;"></div>
+            </div>
+
+            <!-- AUTOMATIONS VIEW -->
+            <div id="view-automations" class="view">
+                <header class="hero-header">
+                    <h1 class="hero-title">Automations</h1>
+                </header>
+
+                <div class="routine-list">
+                    <div class="routine-card m3-surface m3-ripple">
+                        <div class="routine-icon-box">
+                            <span class="material-symbols-rounded routine-icon">routine</span>
+                        </div>
+                        <div class="routine-info">
+                            <h3 class="routine-name">Good Morning</h3>
+                            <p class="routine-desc">Turns on kitchen lights at 06:00 AM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="routine-card m3-surface m3-ripple">
+                        <div class="routine-icon-box">
+                            <span class="material-symbols-rounded routine-icon">bedtime</span>
+                        </div>
+                        <div class="routine-info">
+                            <h3 class="routine-name">Sleep Mode</h3>
+                            <p class="routine-desc">Turns off all lights at 11:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SETTINGS VIEW -->
+            <div id="view-settings" class="view">
+                <header class="hero-header">
+                    <h1 class="hero-title">Settings</h1>
+                </header>
+
+                <div class="settings-card m3-surface">
+                    <h2 class="settings-title">Network Connection</h2>
+                    <p class="settings-desc">Connect to your ESP32 device to control lights.</p>
+                    
+                    <div class="m3-input-group">
+                        <span class="material-symbols-rounded input-icon">router</span>
+                        <input type="text" id="ipAddress" class="m3-input" placeholder="e.g. 192.168.1.100">
+                    </div>
+                    
+                    <button class="m3-btn primary m3-ripple" id="btnConnect">Save & Connect</button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Android 16 Bottom Nav -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-target="view-home">
+                <div class="nav-indicator">
+                    <span class="material-symbols-rounded nav-icon">home</span>
+                </div>
+                <span class="nav-label">Home</span>
+            </div>
+            <div class="nav-item" data-target="view-automations">
+                <div class="nav-indicator">
+                    <span class="material-symbols-rounded nav-icon">auto_awesome</span>
+                </div>
+                <span class="nav-label">Routines</span>
+            </div>
+            <div class="nav-item" data-target="view-settings">
+                <div class="nav-indicator">
+                    <span class="material-symbols-rounded nav-icon">settings</span>
+                </div>
+                <span class="nav-label">Settings</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="script.js?v=3"></script>
+</body>
+</html>
